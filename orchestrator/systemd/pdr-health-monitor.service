@@ -1,0 +1,26 @@
+[Unit]
+Description=PDR Agentic Health Monitor Daemon
+Documentation=file:///home/adham/pdr-agentic/CONTAINERIZED_AGENTS_IMPLEMENTATION.md
+After=pdr-docker-spawn.service
+Wants=pdr-docker-spawn.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/adham/pdr-agentic
+ExecStart=/usr/bin/python3 /home/adham/pdr-agentic/orchestrator/health_monitor.py
+Restart=always
+RestartSec=10
+
+StandardOutput=append:/home/adham/pdr-agentic/logs/health_monitor.log
+StandardError=append:/home/adham/pdr-agentic/logs/health_monitor_error.log
+
+MemoryMax=1G
+CPUQuota=50%
+
+Environment="PYTHONUNBUFFERED=1"
+Environment="PROJECT_ROOT=/home/adham/pdr-agentic"
+
+WatchdogSec=300
+
+[Install]
+WantedBy=default.target

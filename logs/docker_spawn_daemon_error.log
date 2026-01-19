@@ -1,0 +1,252 @@
+[2026-01-19 14:12:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:12:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:13:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:13:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:13:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:13:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:14:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:14:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:14:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:14:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:15:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:15:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:15:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:15:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:16:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:16:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:16:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:16:52] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:17:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:17:22] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:18:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:18:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:18:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:18:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:19:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:19:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:19:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:19:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:20:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:20:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:20:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:20:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:21:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:21:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:21:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:21:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:22:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:22:02] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:22:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:22:32] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:23:13] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:23:13] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    log(f"   📊 Progress: {completed/len(tasks)*100:.1f}%")
+                           ~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-01-19 14:23:43] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:23:43] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    ghost_tasks = check_ghost_tasks(tasks)
+                             ~~~~~~^^^^^^^
+ZeroDivisionError: division by zero
+[2026-01-19 14:24:13] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:24:13] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    ghost_tasks = check_ghost_tasks(tasks)
+                             ~~~~~~^^^^^^^
+ZeroDivisionError: division by zero
+[2026-01-19 14:24:43] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+[2026-01-19 14:24:43] No tasks file at /home/adham/pdr-agentic/orchestrator/state/tasks.json
+Traceback (most recent call last):
+  File "/home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py", line 312, in main
+    ghost_tasks = check_ghost_tasks(tasks)
+                             ~~~~~~^^^^^^^
+ZeroDivisionError: division by zero
+[2026-01-19 14:25:13] Tasks loaded: 87
+[2026-01-19 14:25:13] Tasks loaded: 87
+[2026-01-19 14:25:13] Tasks saved: 87
+[2026-01-19 14:25:13] Task updated: BE-005 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:25:13.231150'}
+[2026-01-19 14:25:13] Tasks saved: 87
+[2026-01-19 14:25:13] Task updated: OPS-005 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:25:13.355187'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: BE-005 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:26:21.764477'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-001 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:26:21.766626'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-005 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:26:21.773299'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: BE-005 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:26:21.785010'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-001 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:26:21.907438'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-005 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:26:22.035656'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: BE-005 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:27:23.591499'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-001 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:27:23.593431'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-005 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:27:23.600106'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: BE-005 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:27:23.611192'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-001 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:27:23.728953'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-005 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:27:23.854637'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: BE-005 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:28:25.383847'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-001 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:28:25.385987'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-005 - {'status': 'created', 'error_message': 'Container crashed - auto-reset', 'updated_at': '2026-01-19T14:28:25.393116'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: BE-005 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:28:25.404586'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-001 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:28:25.528595'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-005 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:28:25.645397'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-008 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:29:27.141222'}
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: OPS-007 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:29:27.254485'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks saved: 87
+INFO:coordinator:Task updated: PM-006 - {'status': 'in_progress', 'updated_at': '2026-01-19T14:30:40.179782'}
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87
+INFO:coordinator:Tasks loaded: 87

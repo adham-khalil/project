@@ -1,0 +1,32 @@
+FROM python:3.11-slim
+
+# Install git and other dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    gnupg \
+    && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | gpg --dearmor -o /usr/share/keyrings/githubcli-archive-keyring.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+    && apt-get update \
+    && apt-get install -y gh \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create working directory
+WORKDIR /workspace
+
+# Copy requirements
+COPY orchestrator/requirements-agent.txt /tmp/
+RUN pip install --no-cache-dir -r /tmp/requirements-agent.txt
+
+# Clone repository at runtime (passed as build arg or env)
+# This will be done by the entrypoint script
+
+# Create entrypoint script
+#  The repo will be mounted from host, no need to clone
+RUN echo '#!/bin/bash\n\
+set -e\n\
+cd /workspace\n\
+exec python3 /workspace/orchestrator/bedrock_agent_runner.py "$@"\n\
+' > /entrypoint.sh && chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]

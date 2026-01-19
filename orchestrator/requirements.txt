@@ -1,0 +1,33 @@
+# LLM and AI
+anthropic>=0.40.0
+langchain>=0.3.0
+langchain-anthropic>=0.3.0
+langgraph>=0.2.50
+
+# Redis for messaging and state
+redis>=5.0.0
+redis-om>=0.3.0
+
+# Git operations
+GitPython>=3.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+typing-extensions>=4.0.0
+
+# File operations
+python-docx>=1.0.0
+
+# Logging and monitoring
+structlog>=24.0.0
+colorama>=0.4.6
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-mock>=3.12.0
+
+# Type checking
+mypy>=1.8.0
+types-redis>=4.6.0

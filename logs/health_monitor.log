@@ -1,0 +1,122 @@
+[2026-01-19 14:17:47] ======================================================================
+[2026-01-19 14:17:47] 🏥 HEALTH MONITOR DAEMON - Starting
+[2026-01-19 14:17:47] ======================================================================
+[2026-01-19 14:17:47]    Check interval: 60s
+[2026-01-19 14:17:47]    Ghost task grace period: 5m
+[2026-01-19 14:17:47]    Zero containers grace period: 10m
+[2026-01-19 14:17:47]    Progress stall grace period: 2h
+[2026-01-19 14:17:47] 
+[2026-01-19 14:17:48] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:17:48] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:17:48] [WARN]    ⚠️  ghost_tasks: Error checking ghost tasks: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:17:48] [WARN]    ⚠️  container_spawn: Error checking container spawn: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:17:48] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:17:48] [INFO]    ℹ️  progress: Could not check progress: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:17:48] 
+[2026-01-19 14:18:54] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:18:54] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:18:54] [WARN]    ⚠️  ghost_tasks: Error checking ghost tasks: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:18:54] [WARN]    ⚠️  container_spawn: Error checking container spawn: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:18:54] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:18:54] [INFO]    ℹ️  progress: Could not check progress: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:18:54] 
+[2026-01-19 14:19:55] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:19:55] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:19:55] [WARN]    ⚠️  ghost_tasks: Error checking ghost tasks: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:19:55] [WARN]    ⚠️  container_spawn: Error checking container spawn: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:19:55] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:19:55] [INFO]    ℹ️  progress: Could not check progress: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:19:55] 
+[2026-01-19 14:20:56] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:20:56] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:20:56] [WARN]    ⚠️  ghost_tasks: Error checking ghost tasks: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:20:56] [WARN]    ⚠️  container_spawn: Error checking container spawn: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:20:56] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:20:56] [INFO]    ℹ️  progress: Could not check progress: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:20:56] 
+[2026-01-19 14:22:01] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:22:01] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:22:01] [WARN]    ⚠️  ghost_tasks: Error checking ghost tasks: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:22:01] [WARN]    ⚠️  container_spawn: Error checking container spawn: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:22:01] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:22:01] [INFO]    ℹ️  progress: Could not check progress: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:22:01] 
+[2026-01-19 14:22:58] ======================================================================
+[2026-01-19 14:22:58] 🏥 HEALTH MONITOR DAEMON - Starting
+[2026-01-19 14:22:58] ======================================================================
+[2026-01-19 14:22:58]    Check interval: 60s
+[2026-01-19 14:22:58]    Ghost task grace period: 5m
+[2026-01-19 14:22:58]    Zero containers grace period: 10m
+[2026-01-19 14:22:58]    Progress stall grace period: 2h
+[2026-01-19 14:22:58] 
+[2026-01-19 14:23:04] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:23:04] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:23:04] [WARN]    ⚠️  ghost_tasks: Error checking ghost tasks: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:23:04] [WARN]    ⚠️  container_spawn: Error checking container spawn: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:23:04] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:23:04] [INFO]    ℹ️  progress: Could not check progress: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:23:04] 
+[2026-01-19 14:24:10] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:24:10] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:24:10] [WARN]    ⚠️  ghost_tasks: Error checking ghost tasks: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:24:10] [WARN]    ⚠️  container_spawn: Error checking container spawn: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:24:10] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:24:10] [INFO]    ℹ️  progress: Could not check progress: [Errno 2] No such file or directory: '/home/adham/pdr-agentic/orchestrator/state/tasks.json'
+[2026-01-19 14:24:10] 
+[2026-01-19 14:25:11] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:25:11] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:25:11] [WARN]    ⚠️  ghost_tasks: 1 ghost task(s) detected (grace period: 5.0m remaining)
+[2026-01-19 14:25:11] [INFO]    ℹ️  container_spawn: 2 containers active, 60 tasks ready
+[2026-01-19 14:25:11] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:25:11] [INFO]    ℹ️  progress: Progress: 11/87 (12.6%)
+[2026-01-19 14:25:11] 
+[2026-01-19 14:26:12] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:26:12] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:26:12] [WARN]    ⚠️  ghost_tasks: 3 ghost task(s) detected (grace period: 4.0m remaining)
+[2026-01-19 14:26:12] [INFO]    ℹ️  container_spawn: 0 containers active, 58 tasks ready (grace period: 10.0m)
+[2026-01-19 14:26:12] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:26:12] [INFO]    ℹ️  progress: Progress: 11/87 (12.6%)
+[2026-01-19 14:26:12] 
+[2026-01-19 14:27:12] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:27:12] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:27:12] [WARN]    ⚠️  ghost_tasks: 3 ghost task(s) detected (grace period: 3.0m remaining)
+[2026-01-19 14:27:12] [INFO]    ℹ️  container_spawn: 0 containers active, 58 tasks ready (grace period: 9.0m)
+[2026-01-19 14:27:12] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:27:12] [INFO]    ℹ️  progress: Progress: 11/87 (12.6%)
+[2026-01-19 14:27:12] 
+[2026-01-19 14:28:08] ======================================================================
+[2026-01-19 14:28:08] 🏥 HEALTH MONITOR DAEMON - Starting
+[2026-01-19 14:28:08] ======================================================================
+[2026-01-19 14:28:08]    Check interval: 60s
+[2026-01-19 14:28:08]    Ghost task grace period: 5m
+[2026-01-19 14:28:08]    Zero containers grace period: 10m
+[2026-01-19 14:28:08]    Progress stall grace period: 2h
+[2026-01-19 14:28:08] 
+[2026-01-19 14:28:09] [WARN] ⚠️  Status: DEGRADED
+[2026-01-19 14:28:09] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:28:09] [WARN]    ⚠️  ghost_tasks: 3 ghost task(s) detected (grace period: 5.0m remaining)
+[2026-01-19 14:28:09] [INFO]    ℹ️  container_spawn: 0 containers active, 58 tasks ready (grace period: 10.0m)
+[2026-01-19 14:28:09] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:28:09] [INFO]    ℹ️  progress: Progress: 11/87 (12.6%)
+[2026-01-19 14:28:09] 
+[2026-01-19 14:29:15] [INFO] ✅ Status: HEALTHY
+[2026-01-19 14:29:15] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:29:15] [INFO]    ℹ️  ghost_tasks: No ghost tasks detected
+[2026-01-19 14:29:15] [INFO]    ℹ️  container_spawn: 3 containers active, 58 tasks ready
+[2026-01-19 14:29:15] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:29:15] [INFO]    ℹ️  progress: Progress: 11/87 (12.6%)
+[2026-01-19 14:29:15] 
+[2026-01-19 14:30:16] [INFO] ✅ Status: HEALTHY
+[2026-01-19 14:30:16] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:30:16] [INFO]    ℹ️  ghost_tasks: No ghost tasks detected
+[2026-01-19 14:30:16] [INFO]    ℹ️  container_spawn: 5 containers active, 56 tasks ready
+[2026-01-19 14:30:16] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:30:16] [INFO]    ℹ️  progress: Progress: 11/87 (12.6%)
+[2026-01-19 14:30:16] 
+[2026-01-19 14:31:17] [INFO] ✅ Status: HEALTHY
+[2026-01-19 14:31:17] [INFO]    ℹ️  daemon: Docker spawn daemon active
+[2026-01-19 14:31:17] [INFO]    ℹ️  ghost_tasks: No ghost tasks detected
+[2026-01-19 14:31:17] [INFO]    ℹ️  container_spawn: 7 containers active, 55 tasks ready
+[2026-01-19 14:31:17] [INFO]    ℹ️  pr_bottleneck: 0 open PRs
+[2026-01-19 14:31:17] [INFO]    ℹ️  progress: Progress: 11/87 (12.6%)
+[2026-01-19 14:31:17] 

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "FE-004",
+    "title": "Mobile-First Navigation",
+    "status": "ready_for_review",
+    "type": "frontend",
+    "priority": "high",
+    "complexity": 5,
+    "implementation_path": "orchestrator/state/implementations/FE-004",
+    "completion_notes": "Implementation completed with all acceptance criteria met. Ready for review.",
+    "acceptance_criteria": [
+      "Mobile bottom nav implemented",
+      "Web sidebar implemented",
+      "Responsive switching between nav types",
+      "Active state highlighting",
+      "Smooth transitions",
+      "Accessible navigation"
+    ]
+  }
+]

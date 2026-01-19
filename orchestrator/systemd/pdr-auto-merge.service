@@ -1,0 +1,26 @@
+[Unit]
+Description=PDR Agentic Fast Auto-Merge Daemon
+Documentation=file:///home/adham/pdr-agentic/AUTOMATION_GUIDE.md
+After=pdr-docker-spawn.service
+Wants=pdr-docker-spawn.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/adham/pdr-agentic
+ExecStart=/usr/bin/python3 /home/adham/pdr-agentic/orchestrator/fast_auto_merge_daemon.py
+Restart=always
+RestartSec=10
+
+StandardOutput=append:/home/adham/pdr-agentic/logs/auto_merge_daemon.log
+StandardError=append:/home/adham/pdr-agentic/logs/auto_merge_daemon_error.log
+
+MemoryMax=1G
+CPUQuota=50%
+
+Environment="PYTHONUNBUFFERED=1"
+Environment="PROJECT_ROOT=/home/adham/pdr-agentic"
+
+WatchdogSec=300
+
+[Install]
+WantedBy=default.target

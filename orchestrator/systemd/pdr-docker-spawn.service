@@ -1,0 +1,26 @@
+[Unit]
+Description=PDR Agentic Docker Spawn Daemon
+Documentation=file:///home/adham/pdr-agentic/CONTAINERIZED_AGENTS_IMPLEMENTATION.md
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/adham/pdr-agentic
+ExecStart=/usr/bin/python3 /home/adham/pdr-agentic/orchestrator/docker_spawn_daemon.py
+Restart=always
+RestartSec=10
+
+StandardOutput=append:/home/adham/pdr-agentic/logs/docker_spawn_daemon.log
+StandardError=append:/home/adham/pdr-agentic/logs/docker_spawn_daemon_error.log
+
+MemoryMax=2G
+CPUQuota=100%
+
+Environment="PYTHONUNBUFFERED=1"
+Environment="PROJECT_ROOT=/home/adham/pdr-agentic"
+
+WatchdogSec=300
+
+[Install]
+WantedBy=default.target

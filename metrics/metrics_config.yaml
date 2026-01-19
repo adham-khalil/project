@@ -1,0 +1,30 @@
+success_metrics:
+  onboarding_time:
+    description: "Time taken to complete onboarding process"
+    unit: "minutes"
+    target: "<15"
+    
+  forecast_confidence:
+    description: "User confidence in forecasts"
+    unit: "percentage"
+    target: ">85"
+    
+  weekly_active_owners:
+    description: "Number of active business owners per week"
+    unit: "count"
+    target: ">100"
+    
+  time_to_first_action:
+    description: "Time until first meaningful user action"
+    unit: "hours"
+    target: "<24"
+    
+  cash_forecast_adoption:
+    description: "Percentage of users actively using forecasts"
+    unit: "percentage"
+    target: ">70"
+    
+  deposit_gap_reduction:
+    description: "Average reduction in deposit gaps"
+    unit: "percentage"
+    target: ">25"

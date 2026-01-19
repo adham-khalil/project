@@ -1,0 +1,2910 @@
+[
+  {
+    "id": "arch-001",
+    "task_number": "ARCH-001",
+    "title": "Database Schema Design - Core Tables",
+    "description": "Design and document the complete PostgreSQL database schema including tenancy, master data, POS, AR, AP, kitchen, events, and forecast tables. Include all indexes as specified in the PRD. Focus on production-grade structure with proper constraints, foreign keys, and JSONB fields.",
+    "type": "architecture",
+    "priority": "high",
+    "assigned_to": "ARCH",
+    "status": "complete",
+    "dependencies": [],
+    "acceptance_criteria": [
+      "All 20+ tables defined with columns and types",
+      "All indexes specified per PRD requirements",
+      "Foreign key relationships documented",
+      "JSONB columns identified for flexible data",
+      "Unique constraints on business keys defined",
+      "Schema migration scripts prepared"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "orchestrator/schema/schema.sql",
+        "docs/architecture/database_schema.sql",
+        "docs/architecture/database_design.md"
+      ],
+      "tables": [
+        "orgs",
+        "users",
+        "org_users",
+        "branches",
+        "counterparties",
+        "payment_terms",
+        "data_sources",
+        "import_batches",
+        "audit_log",
+        "pos_daily_sales",
+        "cash_control_daily",
+        "kitchen_issues",
+        "kitchen_transfers",
+        "inventory_monthly_counts",
+        "ar_invoices",
+        "ar_collections",
+        "ap_invoices",
+        "ap_payments",
+        "opex_expenses",
+        "payroll_summary",
+        "events",
+        "event_payments",
+        "event_costs",
+        "scenarios",
+        "assumptions",
+        "period_locks",
+        "cash_forecast_weekly",
+        "cash_forecast_lines",
+        "alerts",
+        "actions",
+        "agent_conversations",
+        "agent_messages",
+        "agent_policies"
+      ],
+      "branch_name": "feature/ARCH-001-database-schema",
+      "commit_shas": [
+        "4941997346bd7aa3515ebfdb46c838ebdd60e2ff"
+      ]
+    }
+  },
+  {
+    "id": "arch-002",
+    "task_number": "ARCH-002",
+    "title": "API Contract Definition - REST Endpoints",
+    "description": "Define complete REST API contract for all modules: onboarding, data hub, cash forecast, alerts, actions, agent. Include request/response schemas, authentication, error codes, and rate limiting specifications.",
+    "type": "architecture",
+    "priority": "high",
+    "assigned_to": "ARCH",
+    "status": "complete",
+    "dependencies": [],
+    "acceptance_criteria": [
+      "OpenAPI 3.0 specification document created",
+      "All CRUD endpoints for each entity defined",
+      "Authentication and authorization schemes documented",
+      "Request/response schemas with validation rules",
+      "Error response format standardized",
+      "Rate limiting and pagination specs included"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "docs/api/openapi.yaml"
+      ],
+      "endpoints": [
+        "/api/v1/orgs",
+        "/api/v1/branches",
+        "/api/v1/data-sources",
+        "/api/v1/imports",
+        "/api/v1/cash-forecast",
+        "/api/v1/alerts",
+        "/api/v1/actions",
+        "/api/v1/agent/chat",
+        "/api/v1/scenarios",
+        "/api/v1/assumptions"
+      ],
+      "branch_name": "feature/ARCH-002-api-contract",
+      "commit_shas": [
+        "48e4b3c47ba7f19f0e7bcdb8b2effdcd78481e8d"
+      ],
+      "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/2"
+    }
+  },
+  {
+    "id": "arch-003",
+    "task_number": "ARCH-003",
+    "title": "System Architecture Document",
+    "description": "Create comprehensive system architecture document covering: deployment architecture, service boundaries, data flow diagrams, security model, scalability considerations, tech stack decisions (FastAPI, Next.js, PostgreSQL, Redis, pgvector), and integration patterns.",
+    "type": "architecture",
+    "priority": "high",
+    "assigned_to": "ARCH",
+    "status": "complete",
+    "dependencies": [],
+    "acceptance_criteria": [
+      "Architecture diagrams created (C4 model preferred)",
+      "Service decomposition documented",
+      "Data flow for each workflow documented",
+      "Security and RBAC model specified",
+      "Tech stack choices justified",
+      "Deployment and infrastructure requirements defined"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "docs/architecture/system_design.md"
+      ],
+      "sections": [
+        "overview",
+        "architecture-style",
+        "c4-model",
+        "technology-stack",
+        "data-flow",
+        "security",
+        "scalability",
+        "deployment",
+        "integration-patterns"
+      ],
+      "branch_name": "feature/ARCH-003-system-architecture",
+      "commit_shas": [
+        "7292a7a"
+      ],
+      "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/3"
+    }
+  },
+  {
+    "id": "arch-004",
+    "task_number": "ARCH-004",
+    "title": "Forecast Engine Design - Logic Specification",
+    "description": "Design the deterministic forecast engine that performs weekly cash roll-forward calculations. Document exact logic for POS inflows, AR collections, AP payments, payroll, and opex. Include confidence scoring algorithm and scenario simulation logic.",
+    "type": "architecture",
+    "priority": "high",
+    "assigned_to": "ARCH",
+    "status": "in_review",
+    "dependencies": [
+      "arch-001"
+    ],
+    "acceptance_criteria": [
+      "Weekly roll-forward algorithm documented with formulas",
+      "POS settlement lag logic specified",
+      "AR collection curve algorithm defined",
+      "AP payment run logic documented",
+      "Confidence scoring formula specified",
+      "Scenario simulation approach documented"
+    ],
+    "estimated_complexity": 9,
+    "metadata": {
+      "files": [
+        "docs/architecture/forecast_engine.md"
+      ],
+      "algorithms": [
+        "roll-forward",
+        "ar-collection-curve",
+        "ap-payment-run",
+        "confidence-scoring"
+      ],
+      "branch_name": "feature/ARCH-004-forecast-engine",
+      "commit_shas": [
+        "64eebccf707abf1235c948d29d7a75841ae1bc36"
+      ],
+      "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/4"
+    }
+  },
+  {
+    "id": "arch-005",
+    "task_number": "ARCH-005",
+    "title": "Agent Framework Architecture Design",
+    "description": "Design the agentic framework including: agent inputs (packs), output schema, tool/function definitions, model selection (two-model pattern: router + planner), policy engine for tiered approvals, and idempotency handling. Define agent system prompt template.",
+    "type": "architecture",
+    "priority": "high",
+    "assigned_to": "ARCH",
+    "status": "complete",
+    "dependencies": [
+      "arch-002"
+    ],
+    "acceptance_criteria": [
+      "Agent input pack structure defined",
+      "Agent output JSON schema specified",
+      "All agent tools/functions documented",
+      "Two-model pattern architecture defined",
+      "Approval tier policy specified",
+      "Idempotency strategy documented",
+      "Agent system prompt template created"
+    ],
+    "estimated_complexity": 9,
+    "metadata": {
+      "files": [
+        "orchestrator/docs/agent-framework.md",
+        "orchestrator/prompts/agent-system-prompt.txt"
+      ],
+      "tools": [
+        "get_cash_forecast",
+        "get_week_detail",
+        "get_ar_aging",
+        "simulate_scenario",
+        "create_task",
+        "send_whatsapp",
+        "schedule_payment"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.496410",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/23"
+  },
+  {
+    "id": "be-001",
+    "task_number": "BE-001",
+    "title": "Setup FastAPI Backend Project Structure",
+    "description": "Initialize FastAPI project with proper structure: routers, services, models, database connection, migrations (Alembic), environment configuration, logging, error handling middleware, and CORS setup.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "in_review",
+    "dependencies": [
+      "arch-002",
+      "arch-003"
+    ],
+    "acceptance_criteria": [
+      "FastAPI app initialized with proper structure",
+      "Alembic migrations configured",
+      "Database connection pooling setup",
+      "Environment variable management implemented",
+      "Logging middleware configured",
+      "Global error handling implemented",
+      "Health check endpoint created"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "backend/main.py",
+        "backend/config.py",
+        "backend/database.py",
+        "backend/routers/",
+        "backend/services/",
+        "backend/models/"
+      ],
+      "endpoints": [
+        "/health",
+        "/api/v1"
+      ]
+    }
+  },
+  {
+    "id": "be-002",
+    "task_number": "BE-002",
+    "title": "Implement Database Schema Migrations",
+    "description": "Create Alembic migration scripts for all database tables as designed in ARCH-001. Include proper indexes, constraints, foreign keys, and initial seed data for development.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "failed",
+    "dependencies": [
+      "arch-001",
+      "be-001"
+    ],
+    "acceptance_criteria": [
+      "All tables created via migrations",
+      "Indexes applied correctly",
+      "Foreign key constraints enforced",
+      "Seed data scripts for dev environment",
+      "Migration rollback tested",
+      "Database schema matches design"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/alembic/versions/001_initial_schema.py"
+      ],
+      "tables": [
+        "orgs",
+        "users",
+        "branches",
+        "counterparties",
+        "pos_daily_sales",
+        "ar_invoices",
+        "ap_invoices"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.498160",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/18",
+    "error_message": "PR closed without merge"
+  },
+  {
+    "id": "be-003",
+    "task_number": "BE-003",
+    "title": "Implement Authentication & Authorization (JWT + RBAC)",
+    "description": "Implement JWT-based authentication with refresh tokens, password hashing (bcrypt), and role-based access control (RBAC) with branch-level scoping. Include middleware for permission checks.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "failed",
+    "dependencies": [
+      "be-001",
+      "be-002"
+    ],
+    "acceptance_criteria": [
+      "JWT token generation and validation implemented",
+      "Refresh token mechanism working",
+      "Password hashing with bcrypt",
+      "RBAC middleware enforcing role checks",
+      "Branch-level permission scoping",
+      "Login, logout, refresh endpoints functional"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/services/auth_service.py",
+        "backend/middleware/auth_middleware.py"
+      ],
+      "endpoints": [
+        "/api/v1/auth/login",
+        "/api/v1/auth/logout",
+        "/api/v1/auth/refresh",
+        "/api/v1/auth/me"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/26",
+    "error_message": "PR closed without merge",
+    "updated_at": "2026-01-19T14:25:00.504672"
+  },
+  {
+    "id": "be-004",
+    "task_number": "BE-004",
+    "title": "Org & Branch Management APIs",
+    "description": "Implement CRUD APIs for organizations and branches. Include org creation, branch setup with types (branch/kitchen/hq), user-org-branch associations, and timezone/currency configuration.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "complete",
+    "dependencies": [
+      "be-003"
+    ],
+    "acceptance_criteria": [
+      "Create, read, update organization endpoints",
+      "CRUD endpoints for branches",
+      "Branch type validation (branch/kitchen/hq)",
+      "User-org-branch association management",
+      "Timezone and currency configuration",
+      "Proper authorization checks per RBAC"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "backend/routers/orgs.py",
+        "backend/routers/branches.py",
+        "backend/services/org_service.py"
+      ],
+      "endpoints": [
+        "/api/v1/orgs",
+        "/api/v1/orgs/{id}",
+        "/api/v1/orgs/{id}/branches",
+        "/api/v1/branches/{id}"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/11",
+    "updated_at": "2026-01-19T14:25:00.506204"
+  },
+  {
+    "id": "be-005",
+    "task_number": "BE-005",
+    "title": "Data Source & Import Batch Management APIs",
+    "description": "Implement APIs for data source configuration (POS, Excel templates) and import batch tracking. Include file upload handling, batch status management, and error logging.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "in_progress",
+    "dependencies": [
+      "be-004"
+    ],
+    "acceptance_criteria": [
+      "Data source CRUD endpoints",
+      "File upload endpoint with validation",
+      "Import batch creation and status tracking",
+      "Error logging in JSONB field",
+      "Batch history retrieval",
+      "File size and format validation"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/routers/data_sources.py",
+        "backend/services/import_service.py"
+      ],
+      "endpoints": [
+        "/api/v1/data-sources",
+        "/api/v1/data-sources/{id}/upload",
+        "/api/v1/import-batches",
+        "/api/v1/import-batches/{id}"
+      ]
+    },
+    "updated_at": "2026-01-19T14:28:25.404586",
+    "error_message": "Container crashed - auto-reset"
+  },
+  {
+    "id": "be-006",
+    "task_number": "BE-006",
+    "title": "POS Data Ingestion Engine",
+    "description": "Build POS CSV/XLSX parser with auto-mapping, validation, and ingestion into pos_daily_sales and cash_control_daily tables. Include column mapping UI support, branch mapping, and duplicate detection.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "failed",
+    "dependencies": [
+      "be-005"
+    ],
+    "acceptance_criteria": [
+      "CSV/XLSX file parsing implemented",
+      "Auto-mapping suggestions generated",
+      "User-confirmed mapping applied",
+      "Data validation with error reporting",
+      "Duplicate detection and handling",
+      "Data inserted into pos_daily_sales table",
+      "Data readiness score updated"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "backend/services/ingestion/pos_ingestion.py",
+        "backend/parsers/csv_parser.py"
+      ],
+      "endpoints": [
+        "/api/v1/ingestion/pos/preview",
+        "/api/v1/ingestion/pos/confirm"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/27",
+    "error_message": "PR closed without merge",
+    "updated_at": "2026-01-19T14:25:00.507750"
+  },
+  {
+    "id": "be-007",
+    "task_number": "BE-007",
+    "title": "AR Invoice & Collections Data Ingestion",
+    "description": "Implement Excel template ingestion for AR invoices and collections. Include customer mapping, validation of invoice numbers, due date calculations, and storage in ar_invoices and ar_collections tables.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-006"
+    ],
+    "acceptance_criteria": [
+      "AR invoice Excel template parsed",
+      "Customer auto-mapping with fuzzy matching",
+      "Due date calculation from payment terms",
+      "Invoice uniqueness validation",
+      "Collections data linked to invoices",
+      "Data stored in ar_invoices and ar_collections",
+      "Aging calculation support"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/services/ingestion/ar_ingestion.py"
+      ],
+      "endpoints": [
+        "/api/v1/ingestion/ar/preview",
+        "/api/v1/ingestion/ar/confirm"
+      ]
+    }
+  },
+  {
+    "id": "be-008",
+    "task_number": "BE-008",
+    "title": "AP Invoice & Payments Data Ingestion",
+    "description": "Implement Excel template ingestion for AP invoices and payments. Include vendor mapping, category assignment, due date calculation, and storage in ap_invoices and ap_payments tables.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-006"
+    ],
+    "acceptance_criteria": [
+      "AP invoice Excel template parsed",
+      "Vendor auto-mapping with fuzzy matching",
+      "Category validation",
+      "Due date calculation",
+      "Payment data linked to invoices",
+      "Data stored in ap_invoices and ap_payments",
+      "Payment run support prepared"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/services/ingestion/ap_ingestion.py"
+      ],
+      "endpoints": [
+        "/api/v1/ingestion/ap/preview",
+        "/api/v1/ingestion/ap/confirm"
+      ]
+    }
+  },
+  {
+    "id": "be-009",
+    "task_number": "BE-009",
+    "title": "Kitchen Data Ingestion (Issues, Transfers, Counts)",
+    "description": "Implement ingestion for kitchen issues, transfers to branches, and monthly inventory counts. Parse Excel templates and store in kitchen_issues, kitchen_transfers, and inventory_monthly_counts tables.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-006"
+    ],
+    "acceptance_criteria": [
+      "Kitchen issues Excel parsed",
+      "Kitchen transfers Excel parsed",
+      "Monthly inventory counts Excel parsed",
+      "Branch mapping validated",
+      "Date validations applied",
+      "Data stored in respective tables",
+      "Kitchen P&L support prepared"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/services/ingestion/kitchen_ingestion.py"
+      ],
+      "endpoints": [
+        "/api/v1/ingestion/kitchen/issues",
+        "/api/v1/ingestion/kitchen/transfers",
+        "/api/v1/ingestion/kitchen/counts"
+      ]
+    }
+  },
+  {
+    "id": "be-010",
+    "task_number": "BE-010",
+    "title": "Events & Opex Data Ingestion",
+    "description": "Implement ingestion for events (catering/deliveries), event payments, event costs, opex expenses, and payroll. Parse Excel templates and store in events, event_payments, event_costs, opex_expenses, and payroll_summary tables.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-006"
+    ],
+    "acceptance_criteria": [
+      "Events Excel template parsed",
+      "Event payments and costs linked",
+      "Opex expenses categorized",
+      "Payroll summary by period",
+      "Cost center branch mapping",
+      "Data stored in respective tables",
+      "Cash forecast integration prepared"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/services/ingestion/events_ingestion.py",
+        "backend/services/ingestion/opex_ingestion.py"
+      ],
+      "endpoints": [
+        "/api/v1/ingestion/events",
+        "/api/v1/ingestion/opex",
+        "/api/v1/ingestion/payroll"
+      ]
+    }
+  },
+  {
+    "id": "be-011",
+    "task_number": "BE-011",
+    "title": "Data Readiness Score Calculator",
+    "description": "Implement data readiness scoring algorithm that checks completeness and freshness of POS, deposits, AR, AP, kitchen, and events data. Return score (0-100) and fix checklist.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-006",
+      "be-007",
+      "be-008",
+      "be-009",
+      "be-010"
+    ],
+    "acceptance_criteria": [
+      "Scoring algorithm implemented",
+      "Checks for each data category",
+      "Freshness checks (last update dates)",
+      "Completeness checks (required fields)",
+      "Fix checklist generation",
+      "Score returned as 0-100",
+      "API endpoint for readiness status"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "backend/services/data_readiness_service.py"
+      ],
+      "endpoints": [
+        "/api/v1/data-readiness"
+      ]
+    }
+  },
+  {
+    "id": "be-012",
+    "task_number": "BE-012",
+    "title": "Forecast Engine - Core Roll-Forward Logic",
+    "description": "Implement the deterministic weekly cash roll-forward engine. Calculate opening cash, inflows (POS, AR, events), outflows (AP, payroll, opex), and closing cash for 13-week horizon. Store results in cash_forecast_weekly table.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "arch-004",
+      "be-011"
+    ],
+    "acceptance_criteria": [
+      "Weekly roll-forward calculation implemented",
+      "13-week horizon generated",
+      "Opening/closing cash computed",
+      "Inflows and outflows aggregated",
+      "Results persisted in cash_forecast_weekly",
+      "Calculation run ID tracked",
+      "Idempotent execution"
+    ],
+    "estimated_complexity": 9,
+    "metadata": {
+      "files": [
+        "backend/services/forecast/forecast_engine.py"
+      ],
+      "endpoints": [
+        "/api/v1/forecast/run"
+      ]
+    }
+  },
+  {
+    "id": "be-013",
+    "task_number": "BE-013",
+    "title": "Forecast Engine - POS Inflows Calculation",
+    "description": "Implement POS inflows calculation with run-rate projection, cash/card split, settlement lag application (cash: 0 days, card: 2 days), and deposit coverage adjustment. Store line items in cash_forecast_lines.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012"
+    ],
+    "acceptance_criteria": [
+      "Run-rate calculation from historical POS",
+      "Cash/card mix applied",
+      "Settlement lags applied correctly",
+      "Deposit coverage % considered",
+      "Line items stored in cash_forecast_lines",
+      "Confidence scoring per line"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/services/forecast/pos_forecast.py"
+      ]
+    }
+  },
+  {
+    "id": "be-014",
+    "task_number": "BE-014",
+    "title": "Forecast Engine - AR Collections Calculation",
+    "description": "Implement AR collections forecast using collection curves (e.g., 70% in due week, 30% next week). Apply to open invoices and forecast new AR from B2B sales share. Store in cash_forecast_lines.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012"
+    ],
+    "acceptance_criteria": [
+      "Collection curve algorithm implemented",
+      "Applied to open ar_invoices",
+      "New AR forecast from B2B sales",
+      "Payment terms respected",
+      "Collections scheduled by week",
+      "Line items with confidence stored"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "backend/services/forecast/ar_forecast.py"
+      ]
+    }
+  },
+  {
+    "id": "be-015",
+    "task_number": "BE-015",
+    "title": "Forecast Engine - AP Payments Calculation",
+    "description": "Implement AP payment scheduling from open invoices using due dates, payment terms, scenario delay days, and payment run rules. Schedule payments by week and store in cash_forecast_lines.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012"
+    ],
+    "acceptance_criteria": [
+      "Due date calculation from bill_date + terms",
+      "Scenario delay days applied",
+      "Payment run rule snapping",
+      "Weekly payment schedule generated",
+      "Line items stored with source info",
+      "Confidence per payment"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "backend/services/forecast/ap_forecast.py"
+      ]
+    }
+  },
+  {
+    "id": "be-016",
+    "task_number": "BE-016",
+    "title": "Forecast Engine - Payroll & Fixed Opex Calculation",
+    "description": "Implement payroll and fixed opex (rent, utilities) forecasting using run-rate, monthly schedule, and payment date rules. Include seasonality adjustments if applicable.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012"
+    ],
+    "acceptance_criteria": [
+      "Payroll run-rate calculated",
+      "Monthly payment date scheduled",
+      "Fixed opex (rent) scheduled",
+      "Seasonality adjustments applied",
+      "Line items stored per week",
+      "High confidence for scheduled items"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "backend/services/forecast/payroll_opex_forecast.py"
+      ]
+    }
+  },
+  {
+    "id": "be-017",
+    "task_number": "BE-017",
+    "title": "Forecast Confidence Scoring Algorithm",
+    "description": "Implement confidence scoring (High/Medium/Low) based on data freshness, completeness, and forecast horizon. Apply to weekly forecast and individual line items. Store in confidence field.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012",
+      "be-011"
+    ],
+    "acceptance_criteria": [
+      "Confidence algorithm defined (freshness + completeness)",
+      "Applied to weekly forecast",
+      "Applied to individual line items",
+      "High/Medium/Low classification",
+      "Stored in cash_forecast_weekly.confidence",
+      "Exposed via API"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "backend/services/forecast/confidence_scoring.py"
+      ]
+    }
+  },
+  {
+    "id": "be-018",
+    "task_number": "BE-018",
+    "title": "Scenarios & Assumptions Management APIs",
+    "description": "Implement APIs for scenario management (Base, Downside, Growth) and assumptions library with effective date ranges. Include CRUD operations and version tracking.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012"
+    ],
+    "acceptance_criteria": [
+      "Scenario CRUD endpoints",
+      "Assumption CRUD with effective dates",
+      "Base scenario flagging",
+      "Assumption versioning",
+      "Effective date range queries",
+      "Scenario cloning support"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/routers/scenarios.py",
+        "backend/services/scenario_service.py"
+      ],
+      "endpoints": [
+        "/api/v1/scenarios",
+        "/api/v1/scenarios/{id}/assumptions",
+        "/api/v1/assumptions"
+      ]
+    }
+  },
+  {
+    "id": "be-019",
+    "task_number": "BE-019",
+    "title": "Cash Forecast APIs - Weekly View & Drilldown",
+    "description": "Implement APIs to retrieve 13-week cash forecast, scenario comparison, and week detail drilldown with line items. Include filtering by scenario and date range.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012",
+      "be-018"
+    ],
+    "acceptance_criteria": [
+      "Get 13-week forecast endpoint",
+      "Scenario switcher support",
+      "Week detail drilldown endpoint",
+      "Line items with source badges",
+      "Filtering by date range",
+      "Confidence included in response"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/routers/cash_forecast.py"
+      ],
+      "endpoints": [
+        "/api/v1/cash-forecast",
+        "/api/v1/cash-forecast/week/{week_start}",
+        "/api/v1/cash-forecast/scenarios/compare"
+      ]
+    }
+  },
+  {
+    "id": "be-020",
+    "task_number": "BE-020",
+    "title": "Scenario Simulation Engine",
+    "description": "Implement scenario simulation that applies a change set (assumption modifications) and recalculates forecast impact. Return diff without persisting. Support \"what-if\" analysis.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012",
+      "be-018"
+    ],
+    "acceptance_criteria": [
+      "Simulate scenario endpoint",
+      "Apply assumption change set",
+      "Recalculate forecast",
+      "Return impact diff",
+      "No persistence of simulation",
+      "Performance optimized"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/services/forecast/simulation_service.py"
+      ],
+      "endpoints": [
+        "/api/v1/scenarios/simulate"
+      ]
+    }
+  },
+  {
+    "id": "be-021",
+    "task_number": "BE-021",
+    "title": "Alerts Engine - Rule Evaluation",
+    "description": "Implement alert rule evaluation engine for: deposit gaps, AR overdue/collections risk, AP spike/low cash collision, margin/sales drops, low confidence/missing data. Generate alerts with drivers and thresholds.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-019"
+    ],
+    "acceptance_criteria": [
+      "All alert rules implemented",
+      "Deposit gap detection",
+      "AR aging and overdue checks",
+      "AP spike and cash collision detection",
+      "Margin/sales drop by branch",
+      "Low confidence alerts",
+      "Alerts stored with drivers and thresholds"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "backend/services/alerts/alerts_engine.py",
+        "backend/models/alert.py"
+      ],
+      "endpoints": [
+        "/api/v1/alerts/run"
+      ]
+    }
+  },
+  {
+    "id": "be-022",
+    "task_number": "BE-022",
+    "title": "Alerts Management APIs",
+    "description": "Implement APIs for retrieving, filtering, acknowledging, and resolving alerts. Include alert detail with recommended actions and assignment capabilities.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-021"
+    ],
+    "acceptance_criteria": [
+      "List alerts with filters (branch/type/severity)",
+      "Get alert detail endpoint",
+      "Acknowledge alert endpoint",
+      "Resolve alert endpoint",
+      "Assign alert to user",
+      "Alert history tracking"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "backend/routers/alerts.py"
+      ],
+      "endpoints": [
+        "/api/v1/alerts",
+        "/api/v1/alerts/{id}",
+        "/api/v1/alerts/{id}/acknowledge",
+        "/api/v1/alerts/{id}/resolve"
+      ]
+    }
+  },
+  {
+    "id": "be-023",
+    "task_number": "BE-023",
+    "title": "Agent Core - LLM Integration (Anthropic Claude)",
+    "description": "Implement core LLM integration using Anthropic Claude API. Set up two-model pattern: router model (fast classification) and planner model (reasoning). Include streaming support and error handling.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "failed",
+    "dependencies": [
+      "arch-005"
+    ],
+    "acceptance_criteria": [
+      "Anthropic Claude API client setup",
+      "Router model integration (fast)",
+      "Planner model integration (Opus 4.5)",
+      "Streaming response support",
+      "Error handling and retries",
+      "Token usage tracking"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/services/agent/llm_client.py"
+      ],
+      "models": [
+        "claude-3-5-sonnet-20241022",
+        "claude-opus-4-5-20251101"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/32",
+    "error_message": "PR closed without merge",
+    "updated_at": "2026-01-19T14:25:00.509562"
+  },
+  {
+    "id": "be-024",
+    "task_number": "BE-024",
+    "title": "Agent Tools - Read Tools Implementation",
+    "description": "Implement safe read-only agent tools: get_cash_forecast, get_week_detail, get_ar_aging, get_open_ar_invoices, get_ap_due, get_open_ap_invoices, get_alerts, get_assumptions, get_data_readiness. Return structured data for agent consumption.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-023",
+      "be-019",
+      "be-022"
+    ],
+    "acceptance_criteria": [
+      "All read tools implemented",
+      "Structured output for agent",
+      "Permission checks applied",
+      "Efficient queries with joins",
+      "Caching for repeated calls",
+      "Error handling"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/services/agent/tools/read_tools.py"
+      ]
+    }
+  },
+  {
+    "id": "be-025",
+    "task_number": "BE-025",
+    "title": "Agent Tools - Simulation Tools Implementation",
+    "description": "Implement deterministic simulation tools: simulate_scenario, simulate_payment_run, simulate_collections_plan. Return predicted impact without persistence.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-024",
+      "be-020"
+    ],
+    "acceptance_criteria": [
+      "Scenario simulation tool",
+      "Payment run simulation",
+      "Collections plan simulation",
+      "Impact calculation deterministic",
+      "No side effects",
+      "Fast execution"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/services/agent/tools/simulation_tools.py"
+      ]
+    }
+  },
+  {
+    "id": "be-026",
+    "task_number": "BE-026",
+    "title": "Agent Tools - Execute Tools Implementation",
+    "description": "Implement controlled execute tools: create_task, send_whatsapp, record_followup. Include idempotency key enforcement and audit logging. These are Tier 0/1 auto-executable actions.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-025"
+    ],
+    "acceptance_criteria": [
+      "create_task tool implemented",
+      "send_whatsapp tool with template support",
+      "record_followup tool",
+      "Idempotency key enforcement",
+      "Audit logging on execution",
+      "Policy checks before execution"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "backend/services/agent/tools/execute_tools.py"
+      ],
+      "integrations": [
+        "whatsapp_api"
+      ]
+    }
+  },
+  {
+    "id": "be-027",
+    "task_number": "BE-027",
+    "title": "Agent Tools - Approval-Gated Tools Implementation",
+    "description": "Implement approval-gated tools for Tier 2+ actions: schedule_payment, update_invoice_status, update_assumption. These require approval queue and explicit user confirmation before execution.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-026"
+    ],
+    "acceptance_criteria": [
+      "schedule_payment tool (approval required)",
+      "update_invoice_status tool",
+      "update_assumption tool",
+      "Approval queue creation",
+      "Approval workflow enforced",
+      "Audit trail on approval/rejection"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "backend/services/agent/tools/approval_tools.py",
+        "backend/services/approval_service.py"
+      ]
+    }
+  },
+  {
+    "id": "be-028",
+    "task_number": "BE-028",
+    "title": "Agent Policy Engine",
+    "description": "Implement tiered policy engine that determines which actions can auto-execute (Tier 0/1) and which require approval (Tier 2+). Include org-level policy configuration and role-based overrides.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "arch-005",
+      "be-027"
+    ],
+    "acceptance_criteria": [
+      "Policy tier definitions (0/1/2+)",
+      "Auto-execute vs approval logic",
+      "Org-level policy configuration",
+      "Role-based policy overrides",
+      "Policy evaluation before action",
+      "Policy audit logging"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/services/agent/policy_engine.py"
+      ]
+    }
+  },
+  {
+    "id": "be-029",
+    "task_number": "BE-029",
+    "title": "Agent Input Packs Builder",
+    "description": "Implement builder that constructs agent input packs: cash_forecast_weekly + lines, AR/AP aging, alerts + drivers, assumptions, data_readiness. Optimize for context size and relevance.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-024"
+    ],
+    "acceptance_criteria": [
+      "Pack builder for each data type",
+      "Context size optimization",
+      "Relevant data filtering",
+      "Structured JSON output",
+      "Citations and references included",
+      "Fast pack generation"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/services/agent/pack_builder.py"
+      ]
+    }
+  },
+  {
+    "id": "be-030",
+    "task_number": "BE-030",
+    "title": "Agent Chat API & Orchestration",
+    "description": "Implement agent chat API that: accepts user message, builds input packs, calls LLM with system prompt + tools, processes function calls, executes actions, returns structured response. Include streaming and conversation history.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-023",
+      "be-024",
+      "be-025",
+      "be-026",
+      "be-027",
+      "be-028",
+      "be-029"
+    ],
+    "acceptance_criteria": [
+      "Chat endpoint accepting messages",
+      "Input pack construction",
+      "LLM orchestration with tools",
+      "Function call handling",
+      "Action execution",
+      "Structured response with citations",
+      "Streaming support",
+      "Conversation history management"
+    ],
+    "estimated_complexity": 9,
+    "metadata": {
+      "files": [
+        "backend/routers/agent.py",
+        "backend/services/agent/agent_orchestrator.py"
+      ],
+      "endpoints": [
+        "/api/v1/agent/chat",
+        "/api/v1/agent/chat/stream"
+      ]
+    }
+  },
+  {
+    "id": "be-031",
+    "task_number": "BE-031",
+    "title": "Agent Actions Queue & Approval Workflow",
+    "description": "Implement actions queue for pending/approved/executed actions. Include approval workflow endpoints for Tier 2+ actions, approval history, and notification triggers.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-027",
+      "be-028"
+    ],
+    "acceptance_criteria": [
+      "Actions queue table and model",
+      "Queue status management (pending/approved/executed/rejected)",
+      "Approval endpoint",
+      "Rejection endpoint",
+      "Approval history",
+      "Notification hooks"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/routers/actions.py",
+        "backend/services/actions_service.py"
+      ],
+      "endpoints": [
+        "/api/v1/actions",
+        "/api/v1/actions/{id}/approve",
+        "/api/v1/actions/{id}/reject"
+      ]
+    }
+  },
+  {
+    "id": "be-032",
+    "task_number": "BE-032",
+    "title": "Audit Log System",
+    "description": "Implement comprehensive audit logging for: data imports, assumption changes, agent actions (proposed/approved/executed), user actions. Store in audit_log table with proper indexing.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "failed",
+    "dependencies": [
+      "be-002"
+    ],
+    "acceptance_criteria": [
+      "Audit log middleware",
+      "Before/after state capture",
+      "Actor user tracking",
+      "Entity type and ID tracking",
+      "Efficient indexing for queries",
+      "Audit log retrieval API"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "backend/services/audit_service.py",
+        "backend/middleware/audit_middleware.py"
+      ],
+      "endpoints": [
+        "/api/v1/audit-logs"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/24",
+    "error_message": "PR closed without merge",
+    "updated_at": "2026-01-19T14:25:00.511279"
+  },
+  {
+    "id": "be-033",
+    "task_number": "BE-033",
+    "title": "Period Lock Mechanism",
+    "description": "Implement period lock functionality for monthly close snapshots. Prevent modifications to locked periods. Include lock/unlock APIs with proper authorization.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "BE",
+    "status": "failed",
+    "dependencies": [
+      "be-002",
+      "be-032"
+    ],
+    "acceptance_criteria": [
+      "Period lock table usage",
+      "Lock enforcement on data modifications",
+      "Lock/unlock endpoints",
+      "Authorization for lock operations",
+      "Audit trail on lock changes",
+      "Lock status in UI context"
+    ],
+    "estimated_complexity": 4,
+    "metadata": {
+      "files": [
+        "backend/services/period_lock_service.py"
+      ],
+      "endpoints": [
+        "/api/v1/period-locks",
+        "/api/v1/period-locks/{period}/lock",
+        "/api/v1/period-locks/{period}/unlock"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/28",
+    "error_message": "PR closed without merge",
+    "updated_at": "2026-01-19T14:25:00.512845"
+  },
+  {
+    "id": "be-034",
+    "task_number": "BE-034",
+    "title": "WhatsApp Integration Service",
+    "description": "Implement WhatsApp Business API integration for sending messages to customers and internal users. Include template management, message delivery status tracking, and webhook handling.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-026"
+    ],
+    "acceptance_criteria": [
+      "WhatsApp Business API client",
+      "Template message sending",
+      "Variable substitution",
+      "Delivery status webhook",
+      "Message history tracking",
+      "Error handling and retries"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/integrations/whatsapp_service.py"
+      ],
+      "endpoints": [
+        "/api/v1/webhooks/whatsapp"
+      ]
+    }
+  },
+  {
+    "id": "be-035",
+    "task_number": "BE-035",
+    "title": "Background Jobs Setup (Celery/Redis)",
+    "description": "Setup Celery with Redis broker for background job processing. Include scheduled jobs for: daily forecast run, daily alerts generation, data sync reminders, and action execution.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "BE",
+    "status": "created",
+    "dependencies": [
+      "be-012",
+      "be-021"
+    ],
+    "acceptance_criteria": [
+      "Celery configured with Redis",
+      "Job queue setup",
+      "Scheduled daily forecast job",
+      "Scheduled daily alerts job",
+      "Job monitoring and logging",
+      "Retry logic for failed jobs"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "backend/celery_app.py",
+        "backend/tasks/scheduled_tasks.py"
+      ],
+      "jobs": [
+        "daily_forecast",
+        "daily_alerts",
+        "sync_reminders"
+      ]
+    }
+  },
+  {
+    "id": "be-036",
+    "task_number": "BE-036",
+    "title": "API Rate Limiting & Throttling",
+    "description": "Implement rate limiting middleware using Redis. Apply per-endpoint limits, user-based throttling, and IP-based protection against abuse.",
+    "type": "infrastructure",
+    "priority": "medium",
+    "assigned_to": "BE",
+    "status": "failed",
+    "dependencies": [
+      "be-001"
+    ],
+    "acceptance_criteria": [
+      "Rate limiting middleware",
+      "Redis-backed rate storage",
+      "Per-endpoint limits configured",
+      "User-based throttling",
+      "Rate limit headers in response",
+      "429 error handling"
+    ],
+    "estimated_complexity": 4,
+    "metadata": {
+      "files": [
+        "backend/middleware/rate_limit_middleware.py"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.514399",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/29",
+    "error_message": "PR closed without merge"
+  },
+  {
+    "id": "fe-001",
+    "task_number": "FE-001",
+    "title": "Setup Next.js Frontend Project with Tailwind",
+    "description": "Initialize Next.js 14+ project with App Router, Tailwind CSS, TypeScript, and Shadcn UI components. Setup project structure: components, pages, hooks, services, utils.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "in_review",
+    "dependencies": [
+      "arch-002",
+      "arch-003"
+    ],
+    "acceptance_criteria": [
+      "Next.js project initialized with App Router",
+      "Tailwind CSS configured",
+      "TypeScript setup",
+      "Shadcn UI components installed",
+      "Project structure organized",
+      "ESLint and Prettier configured"
+    ],
+    "estimated_complexity": 4,
+    "metadata": {
+      "files": [
+        "frontend/package.json",
+        "frontend/tailwind.config.js",
+        "frontend/tsconfig.json"
+      ],
+      "frameworks": [
+        "next.js",
+        "tailwind",
+        "shadcn"
+      ]
+    }
+  },
+  {
+    "id": "fe-002",
+    "task_number": "FE-002",
+    "title": "API Client & State Management Setup",
+    "description": "Setup API client (Axios/Fetch) with interceptors for auth, error handling, and request/response transformation. Implement state management using React Context or Zustand for global state.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "complete",
+    "dependencies": [
+      "fe-001",
+      "be-001"
+    ],
+    "acceptance_criteria": [
+      "API client configured",
+      "Auth token interceptor",
+      "Error handling interceptor",
+      "State management setup",
+      "Auth state management",
+      "API service abstractions"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "frontend/lib/api-client.ts",
+        "frontend/lib/store.ts"
+      ],
+      "libraries": [
+        "axios",
+        "zustand"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.515945",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/19"
+  },
+  {
+    "id": "fe-003",
+    "task_number": "FE-003",
+    "title": "Authentication Flow (Login, Logout, JWT)",
+    "description": "Implement authentication pages and flows: login, logout, JWT storage, protected routes, automatic token refresh, and redirect logic.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-002",
+      "be-003"
+    ],
+    "acceptance_criteria": [
+      "Login page implemented",
+      "JWT token storage (httpOnly cookies preferred)",
+      "Protected route wrapper",
+      "Auto token refresh logic",
+      "Logout functionality",
+      "Redirect to login on 401"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "frontend/app/login/page.tsx",
+        "frontend/components/ProtectedRoute.tsx"
+      ],
+      "pages": [
+        "/login"
+      ]
+    }
+  },
+  {
+    "id": "fe-004",
+    "task_number": "FE-004",
+    "title": "Mobile-First Navigation (Bottom Nav + Sidebar)",
+    "description": "Implement responsive navigation: mobile bottom nav (Home, Cash, Alerts, More) and web left sidebar. Include active state indicators and smooth transitions.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "complete",
+    "dependencies": [
+      "fe-001"
+    ],
+    "acceptance_criteria": [
+      "Mobile bottom nav implemented",
+      "Web sidebar implemented",
+      "Responsive switching between nav types",
+      "Active state highlighting",
+      "Smooth transitions",
+      "Accessible navigation"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "frontend/components/Layout/BottomNav.tsx",
+        "frontend/components/Layout/Sidebar.tsx"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.517490",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/21"
+  },
+  {
+    "id": "fe-005",
+    "task_number": "FE-005",
+    "title": "Global UI Components Library",
+    "description": "Build reusable global components as specified: Trust Strip, KPI Tiles, Insight Cards, Alert Cards, Explain Drawer. Use Shadcn UI as base and customize for brand.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "complete",
+    "dependencies": [
+      "fe-001"
+    ],
+    "acceptance_criteria": [
+      "Trust Strip component with data source indicators",
+      "KPI Tiles with value, trend, and comparison",
+      "Insight Cards with AI-generated content and citations",
+      "Alert Cards with severity, action buttons",
+      "Explain Drawer with detailed breakdowns",
+      "All components responsive and accessible"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "frontend/components/UI/TrustStrip.tsx",
+        "frontend/components/UI/KPITile.tsx",
+        "frontend/components/UI/InsightCard.tsx",
+        "frontend/components/UI/AlertCard.tsx",
+        "frontend/components/UI/ExplainDrawer.tsx"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.519024",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/22"
+  },
+  {
+    "id": "fe-006",
+    "task_number": "FE-006",
+    "title": "Onboarding Wizard UI - Multi-Step Flow",
+    "description": "Implement multi-step onboarding wizard: workspace setup, branches creation, POS upload, mapping, deposits, AR/AP, events, assumptions. Include progress indicator and validation per step.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-004",
+      "be-005"
+    ],
+    "acceptance_criteria": [
+      "Multi-step wizard component",
+      "Progress indicator",
+      "Each step: workspace, branches, POS, mapping, AR/AP, events, assumptions",
+      "Step validation before proceeding",
+      "Data readiness score display",
+      "Completion celebration screen"
+    ],
+    "estimated_complexity": 9,
+    "metadata": {
+      "files": [
+        "frontend/app/onboarding/page.tsx",
+        "frontend/components/Onboarding/OnboardingWizard.tsx"
+      ],
+      "pages": [
+        "/onboarding"
+      ]
+    }
+  },
+  {
+    "id": "fe-007",
+    "task_number": "FE-007",
+    "title": "Home Dashboard Screen",
+    "description": "Implement Home screen with: Today's priorities (top 3 actions), cash risk next 3 weeks summary, top AI insights with citations, data readiness warnings. Mobile-first responsive design.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-019",
+      "be-022",
+      "be-030"
+    ],
+    "acceptance_criteria": [
+      "Today's priorities section (3 actions)",
+      "Cash risk 3-week summary",
+      "AI insights cards with citations",
+      "Data readiness warnings",
+      "Mobile-first responsive",
+      "Pull-to-refresh on mobile",
+      "Loading states"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "frontend/app/home/page.tsx",
+        "frontend/components/Home/PrioritiesSection.tsx"
+      ],
+      "pages": [
+        "/",
+        "/home"
+      ]
+    }
+  },
+  {
+    "id": "fe-008",
+    "task_number": "FE-008",
+    "title": "Cash Home Screen - 13-Week Forecast View",
+    "description": "Implement Cash Home screen with: lowest cash point display, 13-week chart (area/line chart), scenario switcher, confidence indicator, Explain button, Run actions button.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-019"
+    ],
+    "acceptance_criteria": [
+      "Lowest cash point KPI",
+      "13-week chart (Recharts or Chart.js)",
+      "Scenario dropdown (Base/Downside/Growth)",
+      "Confidence badge",
+      "Explain button opens drawer",
+      "Run actions button",
+      "Mobile-optimized chart"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "frontend/app/cash/page.tsx",
+        "frontend/components/Cash/CashChart.tsx"
+      ],
+      "pages": [
+        "/cash"
+      ]
+    }
+  },
+  {
+    "id": "fe-009",
+    "task_number": "FE-009",
+    "title": "Week Detail Drilldown Screen",
+    "description": "Implement week detail screen showing: opening cash, inflows breakdown (POS, AR, events), outflows breakdown (AP, payroll, opex), line items with source badges, closing cash. Include 'Simulate change' button.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-008",
+      "be-019"
+    ],
+    "acceptance_criteria": [
+      "Week detail header with date",
+      "Opening cash display",
+      "Inflows breakdown table",
+      "Outflows breakdown table",
+      "Source badges per line item",
+      "Closing cash display",
+      "Simulate change button"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "frontend/app/cash/week/[week_start]/page.tsx",
+        "frontend/components/Cash/WeekDetail.tsx"
+      ],
+      "pages": [
+        "/cash/week/:week_start"
+      ]
+    }
+  },
+  {
+    "id": "fe-010",
+    "task_number": "FE-010",
+    "title": "Alerts List & Detail Screens",
+    "description": "Implement alerts list with filters (branch/type/severity) and alert detail screen showing: why, numbers, sources, suggested actions, execute/assign/resolve buttons.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-022"
+    ],
+    "acceptance_criteria": [
+      "Alerts list with filter UI",
+      "Alert cards with severity indicators",
+      "Alert detail modal/page",
+      "Why/numbers/sources display",
+      "Suggested actions section",
+      "Execute, assign, resolve buttons",
+      "Alert status updates"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "frontend/app/alerts/page.tsx",
+        "frontend/app/alerts/[id]/page.tsx",
+        "frontend/components/Alerts/AlertList.tsx"
+      ],
+      "pages": [
+        "/alerts",
+        "/alerts/:id"
+      ]
+    }
+  },
+  {
+    "id": "fe-011",
+    "task_number": "FE-011",
+    "title": "Agent Chat Interface",
+    "description": "Implement conversational agent chat interface with: message input, streaming responses, action cards, citation links, suggested prompts. Support both text and structured action outputs.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-030"
+    ],
+    "acceptance_criteria": [
+      "Chat message list with auto-scroll",
+      "Message input with send button",
+      "Streaming response rendering",
+      "Action cards in chat",
+      "Citation links clickable",
+      "Suggested prompts chips",
+      "Loading states"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "frontend/app/agent/page.tsx",
+        "frontend/components/Agent/ChatInterface.tsx"
+      ],
+      "pages": [
+        "/agent"
+      ]
+    }
+  },
+  {
+    "id": "fe-012",
+    "task_number": "FE-012",
+    "title": "Actions Queue & Approval Screen",
+    "description": "Implement actions queue showing pending/approved/executed actions. Include approval screen for Tier 2+ actions with action details, impact preview, approve/reject buttons.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-031"
+    ],
+    "acceptance_criteria": [
+      "Actions queue list with status filters",
+      "Approval screen for pending actions",
+      "Action detail display",
+      "Impact preview",
+      "Approve and reject buttons",
+      "Action execution confirmation",
+      "History view"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "frontend/app/actions/page.tsx",
+        "frontend/components/Actions/ActionsQueue.tsx"
+      ],
+      "pages": [
+        "/actions"
+      ]
+    }
+  },
+  {
+    "id": "fe-013",
+    "task_number": "FE-013",
+    "title": "Data Hub - Upload & Mapping UI",
+    "description": "Implement Data Hub screens for: file upload (drag-drop + browse), column mapping interface, preview table, branch mapping, validation errors display, import confirmation.",
+    "type": "feature",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-005",
+      "be-006"
+    ],
+    "acceptance_criteria": [
+      "File upload component (drag-drop)",
+      "Column mapping interface",
+      "Data preview table",
+      "Branch mapping dropdowns",
+      "Validation error display",
+      "Confirm import button",
+      "Import status tracking"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "frontend/app/data-hub/page.tsx",
+        "frontend/components/DataHub/FileUpload.tsx",
+        "frontend/components/DataHub/ColumnMapping.tsx"
+      ],
+      "pages": [
+        "/data-hub"
+      ]
+    }
+  },
+  {
+    "id": "fe-014",
+    "task_number": "FE-014",
+    "title": "Branches Management Screen",
+    "description": "Implement branches management screen: list branches, add/edit branch form, branch type selection (branch/kitchen/hq), activation toggle, user assignment.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "FE",
+    "status": "failed",
+    "dependencies": [
+      "fe-005",
+      "be-004"
+    ],
+    "acceptance_criteria": [
+      "Branches list view",
+      "Add branch form",
+      "Edit branch form",
+      "Branch type selector",
+      "Active/inactive toggle",
+      "User assignment to branches",
+      "Validation and error handling"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "frontend/app/branches/page.tsx",
+        "frontend/components/Branches/BranchForm.tsx"
+      ],
+      "pages": [
+        "/branches"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/30",
+    "error_message": "PR closed without merge",
+    "updated_at": "2026-01-19T14:25:00.520563"
+  },
+  {
+    "id": "fe-015",
+    "task_number": "FE-015",
+    "title": "Assumptions Management Screen",
+    "description": "Implement assumptions management screen: list assumptions by category, edit values, effective date range picker, scenario selection, version history.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-018"
+    ],
+    "acceptance_criteria": [
+      "Assumptions list grouped by category",
+      "Inline editing of values",
+      "Date range picker for effective dates",
+      "Scenario selector",
+      "Version history modal",
+      "Save and validation"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "frontend/app/assumptions/page.tsx",
+        "frontend/components/Assumptions/AssumptionsList.tsx"
+      ],
+      "pages": [
+        "/assumptions"
+      ]
+    }
+  },
+  {
+    "id": "fe-016",
+    "task_number": "FE-016",
+    "title": "Scenarios Management Screen",
+    "description": "Implement scenarios management: list scenarios (Base/Downside/Growth), create new scenario, clone scenario, scenario comparison view, scenario deletion.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-018"
+    ],
+    "acceptance_criteria": [
+      "Scenarios list view",
+      "Create scenario form",
+      "Clone scenario functionality",
+      "Scenario comparison table",
+      "Delete scenario (non-base only)",
+      "Base scenario indicator"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "frontend/app/scenarios/page.tsx",
+        "frontend/components/Scenarios/ScenariosList.tsx"
+      ],
+      "pages": [
+        "/scenarios"
+      ]
+    }
+  },
+  {
+    "id": "fe-017",
+    "task_number": "FE-017",
+    "title": "Settings & User Profile Screen",
+    "description": "Implement settings screen: user profile edit, password change, notification preferences, org settings (if owner), timezone/currency display.",
+    "type": "feature",
+    "priority": "low",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-003"
+    ],
+    "acceptance_criteria": [
+      "User profile form",
+      "Password change form",
+      "Notification preferences toggles",
+      "Org settings (owner only)",
+      "Timezone and currency display",
+      "Save functionality"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "frontend/app/settings/page.tsx",
+        "frontend/components/Settings/ProfileForm.tsx"
+      ],
+      "pages": [
+        "/settings"
+      ]
+    }
+  },
+  {
+    "id": "fe-018",
+    "task_number": "FE-018",
+    "title": "Data Readiness Dashboard Widget",
+    "description": "Implement data readiness score widget showing: overall score (0-100), category scores (POS, AR, AP, Kitchen, Events), fix checklist, quick actions to address gaps.",
+    "type": "feature",
+    "priority": "medium",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "be-011"
+    ],
+    "acceptance_criteria": [
+      "Overall score display with color coding",
+      "Category breakdown",
+      "Fix checklist items",
+      "Quick action buttons",
+      "Refresh functionality",
+      "Responsive design"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "frontend/components/DataReadiness/ReadinessWidget.tsx"
+      ]
+    }
+  },
+  {
+    "id": "fe-019",
+    "task_number": "FE-019",
+    "title": "Mobile Responsive Optimization",
+    "description": "Comprehensive mobile responsive optimization across all screens. Ensure touch-friendly targets, proper spacing, mobile-optimized charts, and swipe gestures where appropriate.",
+    "type": "enhancement",
+    "priority": "high",
+    "assigned_to": "FE",
+    "status": "created",
+    "dependencies": [
+      "fe-007",
+      "fe-008",
+      "fe-009",
+      "fe-010",
+      "fe-011"
+    ],
+    "acceptance_criteria": [
+      "All screens tested on mobile (320px-768px)",
+      "Touch targets >= 44px",
+      "Mobile-optimized charts",
+      "Swipe gestures for navigation",
+      "Proper keyboard handling",
+      "No horizontal scroll"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "frontend/styles/mobile-responsive.css"
+      ]
+    }
+  },
+  {
+    "id": "fe-020",
+    "task_number": "FE-020",
+    "title": "Error Handling & Toast Notifications",
+    "description": "Implement global error handling, error boundaries, and toast notification system for success/error/info messages. Include retry mechanisms for failed requests.",
+    "type": "infrastructure",
+    "priority": "medium",
+    "assigned_to": "FE",
+    "status": "failed",
+    "dependencies": [
+      "fe-002"
+    ],
+    "acceptance_criteria": [
+      "Error boundaries for component errors",
+      "Toast notification system",
+      "Success/error/info toast types",
+      "Global error handler",
+      "Retry mechanism for network errors",
+      "User-friendly error messages"
+    ],
+    "estimated_complexity": 4,
+    "metadata": {
+      "files": [
+        "frontend/components/UI/ToastProvider.tsx",
+        "frontend/components/ErrorBoundary.tsx"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/31",
+    "error_message": "PR closed without merge",
+    "updated_at": "2026-01-19T14:25:00.522099"
+  },
+  {
+    "id": "qa-001",
+    "task_number": "QA-001",
+    "title": "Test Plan & Strategy Document",
+    "description": "Create comprehensive test plan covering: unit tests, integration tests, E2E tests, API tests, performance tests, security tests. Define test coverage targets (80%+), tools, and CI/CD integration strategy.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "failed",
+    "dependencies": [
+      "arch-003"
+    ],
+    "acceptance_criteria": [
+      "Test strategy document created",
+      "Test coverage targets defined (80%+)",
+      "Testing tools selected (pytest, Jest, Playwright)",
+      "CI/CD integration plan",
+      "Test data management strategy",
+      "Bug tracking workflow defined"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "docs/test-plan.md"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.523644",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/16",
+    "error_message": "PR closed without merge"
+  },
+  {
+    "id": "qa-002",
+    "task_number": "QA-002",
+    "title": "Backend Unit Tests - Core Services",
+    "description": "Write unit tests for core backend services: forecast engine, alert engine, data ingestion, confidence scoring, policy engine. Achieve 80%+ code coverage.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "be-012",
+      "be-013",
+      "be-014",
+      "be-015",
+      "be-021",
+      "be-028"
+    ],
+    "acceptance_criteria": [
+      "Unit tests for forecast engine",
+      "Unit tests for alert engine",
+      "Unit tests for ingestion services",
+      "Unit tests for policy engine",
+      "80%+ code coverage",
+      "Mocking external dependencies",
+      "Fast test execution"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "backend/tests/test_forecast_engine.py",
+        "backend/tests/test_alerts_engine.py"
+      ],
+      "tools": [
+        "pytest",
+        "pytest-cov"
+      ]
+    }
+  },
+  {
+    "id": "qa-003",
+    "task_number": "QA-003",
+    "title": "Backend API Integration Tests",
+    "description": "Write integration tests for all API endpoints: authentication, CRUD operations, data ingestion, forecast APIs, alerts, agent chat. Test happy paths and error scenarios.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "be-003",
+      "be-004",
+      "be-019",
+      "be-022",
+      "be-030"
+    ],
+    "acceptance_criteria": [
+      "Integration tests for auth endpoints",
+      "Tests for all CRUD endpoints",
+      "Tests for data ingestion flow",
+      "Tests for forecast APIs",
+      "Tests for agent chat",
+      "Error scenario coverage",
+      "Database fixtures"
+    ],
+    "estimated_complexity": 9,
+    "metadata": {
+      "files": [
+        "backend/tests/integration/test_api.py"
+      ],
+      "tools": [
+        "pytest",
+        "httpx"
+      ]
+    }
+  },
+  {
+    "id": "qa-004",
+    "task_number": "QA-004",
+    "title": "Frontend Component Unit Tests",
+    "description": "Write unit tests for React components using Jest and React Testing Library. Test: UI components, forms, charts, navigation, state management.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "fe-005",
+      "fe-007",
+      "fe-008",
+      "fe-010"
+    ],
+    "acceptance_criteria": [
+      "Tests for all UI components",
+      "Form validation tests",
+      "Chart component tests",
+      "Navigation tests",
+      "State management tests",
+      "80%+ code coverage",
+      "Snapshot tests for stable components"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "frontend/__tests__/components/"
+      ],
+      "tools": [
+        "jest",
+        "react-testing-library"
+      ]
+    }
+  },
+  {
+    "id": "qa-005",
+    "task_number": "QA-005",
+    "title": "E2E Tests - Critical User Flows",
+    "description": "Write E2E tests using Playwright for critical flows: onboarding, login, cash forecast view, alert handling, agent interaction, data upload. Test on multiple browsers.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "fe-006",
+      "fe-007",
+      "fe-008",
+      "fe-010",
+      "fe-011",
+      "fe-013"
+    ],
+    "acceptance_criteria": [
+      "E2E test for onboarding flow",
+      "E2E test for login/logout",
+      "E2E test for cash forecast viewing",
+      "E2E test for alert handling",
+      "E2E test for agent chat",
+      "E2E test for data upload",
+      "Multi-browser testing (Chrome, Firefox, Safari)",
+      "Mobile viewport testing"
+    ],
+    "estimated_complexity": 9,
+    "metadata": {
+      "files": [
+        "e2e/tests/onboarding.spec.ts",
+        "e2e/tests/cash-forecast.spec.ts"
+      ],
+      "tools": [
+        "playwright"
+      ]
+    }
+  },
+  {
+    "id": "qa-006",
+    "task_number": "QA-006",
+    "title": "Forecast Engine Accuracy Tests",
+    "description": "Create test suites specifically for forecast engine accuracy: test roll-forward calculations, AR collection curves, AP payment scheduling, confidence scoring. Use known data sets and validate outputs.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "be-012",
+      "be-013",
+      "be-014",
+      "be-015",
+      "be-017"
+    ],
+    "acceptance_criteria": [
+      "Test cases with known data sets",
+      "Validate roll-forward accuracy",
+      "Validate AR collection timing",
+      "Validate AP payment scheduling",
+      "Validate confidence scores",
+      "Edge case testing",
+      "Regression test suite"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "backend/tests/forecast/test_accuracy.py"
+      ]
+    }
+  },
+  {
+    "id": "qa-007",
+    "task_number": "QA-007",
+    "title": "Agent Tool Execution Tests",
+    "description": "Test agent tool execution: read tools, simulation tools, execute tools, approval-gated tools. Verify idempotency, policy enforcement, and audit logging.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "be-024",
+      "be-025",
+      "be-026",
+      "be-027"
+    ],
+    "acceptance_criteria": [
+      "Tests for all read tools",
+      "Tests for simulation tools",
+      "Tests for execute tools",
+      "Tests for approval-gated tools",
+      "Idempotency verification",
+      "Policy enforcement checks",
+      "Audit log verification"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "backend/tests/agent/test_tools.py"
+      ]
+    }
+  },
+  {
+    "id": "qa-008",
+    "task_number": "QA-008",
+    "title": "Performance & Load Testing",
+    "description": "Conduct performance testing: API response times, database query performance, forecast calculation time, agent response time. Load testing for concurrent users (10/50/100).",
+    "type": "testing",
+    "priority": "medium",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "be-012",
+      "be-019",
+      "be-030"
+    ],
+    "acceptance_criteria": [
+      "API response time < 500ms (P95)",
+      "Forecast calculation < 5 seconds",
+      "Agent response start < 2 seconds",
+      "Database queries optimized",
+      "Load testing (10/50/100 concurrent users)",
+      "Performance bottlenecks identified",
+      "Performance report generated"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "performance/load-tests.py"
+      ],
+      "tools": [
+        "locust",
+        "k6"
+      ]
+    }
+  },
+  {
+    "id": "qa-009",
+    "task_number": "QA-009",
+    "title": "Security Testing & Vulnerability Scanning",
+    "description": "Perform security testing: OWASP Top 10 checks, SQL injection tests, XSS tests, CSRF protection, authentication/authorization tests, dependency vulnerability scanning.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "be-003",
+      "be-036"
+    ],
+    "acceptance_criteria": [
+      "OWASP Top 10 vulnerability checks",
+      "SQL injection testing",
+      "XSS testing",
+      "CSRF protection verified",
+      "Auth/authorization penetration testing",
+      "Dependency scanning (Snyk/Dependabot)",
+      "Security report with findings"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "security/security-tests.py"
+      ],
+      "tools": [
+        "owasp-zap",
+        "snyk"
+      ]
+    }
+  },
+  {
+    "id": "qa-010",
+    "task_number": "QA-010",
+    "title": "Mobile Responsiveness Testing",
+    "description": "Test mobile responsiveness across devices: iPhone (13/14/15), Android (Samsung/Pixel), tablets. Test touch interactions, gestures, charts on mobile, bottom nav functionality.",
+    "type": "testing",
+    "priority": "high",
+    "assigned_to": "QA",
+    "status": "created",
+    "dependencies": [
+      "fe-019"
+    ],
+    "acceptance_criteria": [
+      "Testing on iPhone models",
+      "Testing on Android devices",
+      "Tablet testing",
+      "Touch interaction validation",
+      "Gesture validation",
+      "Mobile chart readability",
+      "Cross-device consistency",
+      "Device compatibility matrix"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "docs/mobile-test-matrix.md"
+      ]
+    }
+  },
+  {
+    "id": "ops-001",
+    "task_number": "OPS-001",
+    "title": "Infrastructure Architecture Design",
+    "description": "Design infrastructure architecture: cloud provider selection (AWS/GCP), VPC setup, database hosting (RDS/managed PostgreSQL), Redis hosting, compute resources (ECS/K8s), CDN, storage.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "in_review",
+    "dependencies": [
+      "arch-003"
+    ],
+    "acceptance_criteria": [
+      "Cloud provider selected and justified",
+      "Infrastructure diagram created",
+      "Database hosting strategy defined",
+      "Redis/cache hosting defined",
+      "Compute resources planned",
+      "CDN strategy",
+      "Cost estimation provided"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "infrastructure/architecture.md"
+      ]
+    },
+    "updated_at": "2026-01-19T12:29:12.010674",
+    "error_message": "Container crashed - auto-reset"
+  },
+  {
+    "id": "ops-002",
+    "task_number": "OPS-002",
+    "title": "Terraform/IaC Setup - Core Infrastructure",
+    "description": "Setup Infrastructure as Code using Terraform: VPC, subnets, security groups, RDS PostgreSQL, ElastiCache Redis, S3 buckets, IAM roles. Use modules and proper state management.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "failed",
+    "dependencies": [
+      "ops-001"
+    ],
+    "acceptance_criteria": [
+      "Terraform project initialized",
+      "VPC and networking modules",
+      "RDS PostgreSQL module",
+      "ElastiCache Redis module",
+      "S3 buckets for storage",
+      "IAM roles and policies",
+      "State management (S3 backend)",
+      "Environment separation (dev/staging/prod)"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "infrastructure/terraform/main.tf",
+        "infrastructure/terraform/modules/"
+      ],
+      "tools": [
+        "terraform"
+      ]
+    },
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/17",
+    "error_message": "PR closed without merge",
+    "updated_at": "2026-01-19T14:25:00.525316"
+  },
+  {
+    "id": "ops-003",
+    "task_number": "OPS-003",
+    "title": "CI/CD Pipeline Setup - GitHub Actions",
+    "description": "Setup CI/CD pipelines using GitHub Actions: backend tests and deployment, frontend build and deployment, automated testing on PR, staging deployment on merge, production deployment on tag.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "created",
+    "dependencies": [
+      "ops-002",
+      "qa-001"
+    ],
+    "acceptance_criteria": [
+      "GitHub Actions workflows created",
+      "Backend CI pipeline (test + build)",
+      "Frontend CI pipeline (test + build)",
+      "Automated tests on PR",
+      "Staging auto-deploy on main merge",
+      "Production deploy on version tag",
+      "Rollback capability"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        ".github/workflows/backend-ci.yml",
+        ".github/workflows/frontend-ci.yml"
+      ],
+      "tools": [
+        "github-actions"
+      ]
+    }
+  },
+  {
+    "id": "ops-004",
+    "task_number": "OPS-004",
+    "title": "Docker Containerization - Backend & Frontend",
+    "description": "Create Docker images for backend (FastAPI) and frontend (Next.js). Optimize for size and build time. Setup docker-compose for local development.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "complete",
+    "dependencies": [
+      "be-001",
+      "fe-001"
+    ],
+    "acceptance_criteria": [
+      "Backend Dockerfile optimized",
+      "Frontend Dockerfile with multi-stage build",
+      "Docker-compose for local dev",
+      "Environment variable handling",
+      "Health checks in containers",
+      "Image size < 500MB (backend), < 200MB (frontend)",
+      "Images pushed to registry"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "backend/Dockerfile",
+        "frontend/Dockerfile",
+        "docker-compose.yml"
+      ],
+      "tools": [
+        "docker"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.527691",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/34"
+  },
+  {
+    "id": "ops-005",
+    "task_number": "OPS-005",
+    "title": "Kubernetes Deployment Configuration",
+    "description": "Create Kubernetes manifests or Helm charts: deployments, services, ingress, secrets, configmaps, HPA (Horizontal Pod Autoscaler), resource limits, liveness/readiness probes.",
+    "type": "infrastructure",
+    "priority": "medium",
+    "assigned_to": "OPS",
+    "status": "in_review",
+    "dependencies": [
+      "ops-004"
+    ],
+    "acceptance_criteria": [
+      "K8s deployment manifests for backend/frontend",
+      "Service definitions",
+      "Ingress controller configuration",
+      "Secrets management strategy",
+      "ConfigMaps for environment config",
+      "HPA for auto-scaling",
+      "Resource requests/limits defined",
+      "Probes configured"
+    ],
+    "estimated_complexity": 8,
+    "metadata": {
+      "files": [
+        "k8s/backend-deployment.yaml",
+        "k8s/frontend-deployment.yaml",
+        "k8s/ingress.yaml"
+      ],
+      "tools": [
+        "kubernetes",
+        "helm"
+      ]
+    },
+    "updated_at": "2026-01-19T12:29:11.836896",
+    "error_message": "Container crashed - auto-reset"
+  },
+  {
+    "id": "ops-006",
+    "task_number": "OPS-006",
+    "title": "Database Backup & Disaster Recovery Strategy",
+    "description": "Implement automated database backups, point-in-time recovery setup, backup retention policy, disaster recovery runbooks, backup restoration testing.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "created",
+    "dependencies": [
+      "ops-002"
+    ],
+    "acceptance_criteria": [
+      "Automated daily backups configured",
+      "Point-in-time recovery enabled",
+      "Backup retention: 30 days",
+      "Disaster recovery runbook",
+      "Backup restoration tested",
+      "RTO/RPO documented",
+      "Cross-region backup replication"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "infrastructure/backup-policy.md",
+        "infrastructure/dr-runbook.md"
+      ]
+    }
+  },
+  {
+    "id": "ops-007",
+    "task_number": "OPS-007",
+    "title": "Monitoring & Alerting Setup",
+    "description": "Setup monitoring and alerting using Prometheus, Grafana, or CloudWatch. Monitor: API latency, error rates, database performance, CPU/memory, forecast calculation time, agent response time. Alert on anomalies.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "in_review",
+    "dependencies": [
+      "ops-005"
+    ],
+    "acceptance_criteria": [
+      "Monitoring stack deployed (Prometheus + Grafana or CloudWatch)",
+      "Application metrics instrumented",
+      "Dashboards for key metrics",
+      "Alerts for critical thresholds",
+      "PagerDuty/Slack integration",
+      "Log aggregation (ELK/CloudWatch Logs)",
+      "Uptime monitoring"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "infrastructure/monitoring/"
+      ],
+      "tools": [
+        "prometheus",
+        "grafana",
+        "cloudwatch"
+      ]
+    },
+    "updated_at": "2026-01-19T12:30:14.083500"
+  },
+  {
+    "id": "ops-008",
+    "task_number": "OPS-008",
+    "title": "SSL/TLS Certificates & Domain Setup",
+    "description": "Setup domain, SSL/TLS certificates (Let's Encrypt or ACM), HTTPS enforcement, certificate auto-renewal, DNS configuration.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "in_review",
+    "dependencies": [
+      "ops-005"
+    ],
+    "acceptance_criteria": [
+      "Domain registered and configured",
+      "SSL/TLS certificates provisioned",
+      "HTTPS enforced on all endpoints",
+      "Certificate auto-renewal setup",
+      "DNS records configured",
+      "CDN SSL configuration",
+      "A+ SSL Labs rating"
+    ],
+    "estimated_complexity": 4,
+    "metadata": {
+      "files": [
+        "infrastructure/dns-config.md"
+      ]
+    },
+    "updated_at": "2026-01-19T12:30:12.451053"
+  },
+  {
+    "id": "ops-009",
+    "task_number": "OPS-009",
+    "title": "Secrets Management Solution",
+    "description": "Implement secrets management using AWS Secrets Manager, HashiCorp Vault, or similar. Store: database credentials, API keys (Anthropic, WhatsApp), JWT secrets. Rotate secrets regularly.",
+    "type": "infrastructure",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "created",
+    "dependencies": [
+      "ops-002"
+    ],
+    "acceptance_criteria": [
+      "Secrets manager deployed",
+      "All secrets migrated from env vars",
+      "Application integration with secrets manager",
+      "Secret rotation policy (90 days)",
+      "Access control policies",
+      "Audit logging for secret access"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "infrastructure/secrets-management.md"
+      ],
+      "tools": [
+        "aws-secrets-manager",
+        "vault"
+      ]
+    }
+  },
+  {
+    "id": "ops-010",
+    "task_number": "OPS-010",
+    "title": "Production Deployment & Go-Live Checklist",
+    "description": "Create and execute production go-live checklist: infrastructure verification, database migrations, smoke tests, monitoring validation, backup verification, rollback plan, communication plan.",
+    "type": "deployment",
+    "priority": "high",
+    "assigned_to": "OPS",
+    "status": "created",
+    "dependencies": [
+      "ops-003",
+      "ops-005",
+      "ops-006",
+      "ops-007",
+      "ops-008",
+      "ops-009"
+    ],
+    "acceptance_criteria": [
+      "Go-live checklist created",
+      "All infrastructure verified",
+      "Database migrations tested",
+      "Smoke tests passed",
+      "Monitoring active",
+      "Backups verified",
+      "Rollback plan ready",
+      "Production deployed successfully"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "docs/go-live-checklist.md"
+      ]
+    }
+  },
+  {
+    "id": "pm-001",
+    "task_number": "PM-001",
+    "title": "Project Kickoff & Team Alignment",
+    "description": "Conduct project kickoff meeting, align team on PRD, architecture decisions, priorities, timelines, communication protocols. Setup project tracking (Jira/Linear/GitHub Projects).",
+    "type": "planning",
+    "priority": "high",
+    "assigned_to": "PM",
+    "status": "complete",
+    "dependencies": [],
+    "acceptance_criteria": [
+      "Kickoff meeting conducted",
+      "PRD reviewed with team",
+      "Architecture decisions communicated",
+      "Project tracking tool setup",
+      "Communication channels established",
+      "Sprint planning completed",
+      "Team roles and responsibilities clarified"
+    ],
+    "estimated_complexity": 3,
+    "metadata": {
+      "files": [
+        "docs/PROJECT_KICKOFF.md",
+        "docs/WORKFLOWS.md"
+      ],
+      "branch_name": "feature/PM-001-project-kickoff",
+      "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/1"
+    }
+  },
+  {
+    "id": "pm-002",
+    "task_number": "PM-002",
+    "title": "Sprint Planning & Backlog Refinement",
+    "description": "Ongoing sprint planning (2-week sprints recommended), backlog refinement, story pointing, dependency management, risk identification, blocker resolution.",
+    "type": "planning",
+    "priority": "high",
+    "assigned_to": "PM",
+    "status": "in_review",
+    "dependencies": [
+      "pm-001"
+    ],
+    "acceptance_criteria": [
+      "2-week sprint cadence established",
+      "Backlog prioritized",
+      "Stories pointed and estimated",
+      "Dependencies tracked",
+      "Risk register maintained",
+      "Daily standups scheduled",
+      "Sprint retrospectives held"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "docs/sprints/sprint_planning.md",
+        "docs/sprints/sprint_1_plan.md",
+        "docs/backlog/backlog_refinement.md",
+        "docs/sprints/release_plan.md"
+      ],
+      "branch_name": "feature/PM-002-sprint-planning",
+      "commit_shas": [
+        "541a95e"
+      ],
+      "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/7"
+    }
+  },
+  {
+    "id": "pm-003",
+    "task_number": "PM-003",
+    "title": "Stakeholder Communication & Reporting",
+    "description": "Regular stakeholder updates, demo sessions, progress reporting, KPI tracking against success metrics, escalation management, change request handling.",
+    "type": "planning",
+    "priority": "medium",
+    "assigned_to": "PM",
+    "status": "complete",
+    "dependencies": [
+      "pm-001"
+    ],
+    "acceptance_criteria": [
+      "Weekly stakeholder updates",
+      "Bi-weekly demo sessions",
+      "Progress dashboard maintained",
+      "KPI tracking against PRD metrics",
+      "Risk/issue escalation process",
+      "Change request log maintained"
+    ],
+    "estimated_complexity": 4,
+    "metadata": {
+      "files": [
+        "docs/stakeholder-reports/"
+      ]
+    },
+    "updated_at": "2026-01-19T14:25:00.530375",
+    "pr_url": "https://github.com/adham-khalil/pdr-agentic/pull/20"
+  },
+  {
+    "id": "pm-004",
+    "task_number": "PM-004",
+    "title": "User Acceptance Testing (UAT) Coordination",
+    "description": "Coordinate UAT with pilot users (F&B business owners), gather feedback, prioritize fixes/enhancements, manage UAT environment, track UAT issues.",
+    "type": "planning",
+    "priority": "high",
+    "assigned_to": "PM",
+    "status": "created",
+    "dependencies": [
+      "fe-006",
+      "fe-007",
+      "fe-008",
+      "fe-010"
+    ],
+    "acceptance_criteria": [
+      "UAT plan created",
+      "Pilot users identified and onboarded",
+      "UAT environment prepared",
+      "Feedback collection mechanism",
+      "UAT issues tracked and prioritized",
+      "Sign-off criteria defined",
+      "UAT completion report"
+    ],
+    "estimated_complexity": 6,
+    "metadata": {
+      "files": [
+        "docs/uat-plan.md",
+        "docs/uat-feedback.md"
+      ]
+    }
+  },
+  {
+    "id": "pm-005",
+    "task_number": "PM-005",
+    "title": "Documentation & Knowledge Base Creation",
+    "description": "Create user documentation, admin guides, API documentation, troubleshooting guides, FAQ, video tutorials for key features (onboarding, cash forecast, agent).",
+    "type": "documentation",
+    "priority": "medium",
+    "assigned_to": "PM",
+    "status": "created",
+    "dependencies": [
+      "fe-006",
+      "fe-007",
+      "fe-008",
+      "fe-011"
+    ],
+    "acceptance_criteria": [
+      "User guide created",
+      "Admin guide created",
+      "API documentation (Swagger/OpenAPI)",
+      "Troubleshooting guide",
+      "FAQ document",
+      "Video tutorials for key features",
+      "Knowledge base published"
+    ],
+    "estimated_complexity": 7,
+    "metadata": {
+      "files": [
+        "docs/user-guide.md",
+        "docs/admin-guide.md",
+        "docs/api-docs/"
+      ]
+    }
+  },
+  {
+    "id": "pm-006",
+    "task_number": "PM-006",
+    "title": "Success Metrics Tracking & Optimization",
+    "description": "Track MVP success metrics from PRD: onboarding time, forecast confidence, weekly active owners, time to first action, cash forecast adoption, deposit gap reduction. Create analytics dashboard.",
+    "type": "planning",
+    "priority": "high",
+    "assigned_to": "PM",
+    "status": "in_progress",
+    "dependencies": [
+      "ops-007"
+    ],
+    "acceptance_criteria": [
+      "Analytics instrumentation implemented",
+      "Success metrics dashboard created",
+      "Baseline metrics captured",
+      "Weekly metrics review process",
+      "Optimization recommendations based on data",
+      "A/B testing framework (if needed)"
+    ],
+    "estimated_complexity": 5,
+    "metadata": {
+      "files": [
+        "docs/success-metrics-dashboard.md"
+      ],
+      "metrics": [
+        "onboarding_time",
+        "forecast_confidence",
+        "weekly_active_owners",
+        "time_to_first_action",
+        "cash_forecast_adoption",
+        "deposit_gap_reduction"
+      ]
+    },
+    "updated_at": "2026-01-19T14:30:40.179782"
+  }
+]
